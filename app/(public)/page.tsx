@@ -12,9 +12,9 @@ export default async function Home() {
   const handle = "@" + (s.instagram_url.split("/").filter(Boolean).at(-1) ?? "");
 
   const links = [
+    { href: "/resena", icon: "estrella", label: "Dejar una reseña", detail: "Contanos cómo la pasaste" },
     { href: "/carta", icon: "carta", label: "Ver nuestra carta", detail: cash ? `Menú fijo ${money(cash)} en efectivo` : "Fijo y libre, vegetariano y sin TACC" },
     { href: "/reservas", icon: "mesa", label: "Reservar mesa", detail: "12:00, 12:30 y 13:00" },
-    { href: "/resena", icon: "estrella", label: "Dejar una reseña", detail: "Contanos cómo la pasaste" },
     ...(s.instagram_url ? [{ href: s.instagram_url, icon: "instagram", label: "Seguinos en Instagram", detail: handle } as const] : []),
     { href: "/cumpleanos", icon: "torta", label: "Promoción de cumpleaños", detail: "Quien cumple años no paga" },
   ] as const;
@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <>
       <main className="bg-negro lg:grid lg:min-h-dvh lg:grid-cols-[minmax(0,1fr)_32rem]">
-        <div className="relative h-[36svh] min-h-64 lg:sticky lg:top-0 lg:grid lg:h-dvh lg:grid-cols-2 lg:grid-rows-2 lg:gap-2 lg:p-2">
+        <div className="relative h-[28svh] min-h-52 lg:sticky lg:top-0 lg:grid lg:h-dvh lg:grid-cols-2 lg:grid-rows-2 lg:gap-2 lg:p-2">
           <div className="absolute inset-0 lg:relative lg:row-span-2">
             <Image src={s.hero_image_url} alt="Plato de Santa Victoria" fill preload sizes="(min-width: 1024px) 35vw, 100vw" className="object-cover object-[50%_30%]" />
           </div>
@@ -50,11 +50,15 @@ export default async function Home() {
                     const external = l.href.startsWith("http");
                     return (
                       <Link key={l.href} href={l.href} {...(external && { target: "_blank", rel: "noopener" })}
-                        className="flex min-h-[4.25rem] items-center gap-4 rounded-xl bg-hueso px-4 py-2.5 transition-[background-color,transform] first:bg-negro first:text-crema hover:bg-white first:hover:bg-marron active:scale-[0.98]">
-                        <Icon name={l.icon} className="size-7" />
+                        className={`flex items-center gap-4 rounded-xl px-4 transition-[background-color,transform] active:scale-[0.98] ${
+                          l.href === "/resena" ? "min-h-24 bg-negro py-3.5 text-crema shadow-lg hover:bg-marron"
+                          : l.href === "/carta" ? "min-h-[5.25rem] border-2 border-negro bg-white py-3 hover:bg-crema"
+                          : "min-h-[4.25rem] bg-hueso py-2.5 hover:bg-white"}`}>
+                        <Icon name={l.icon} className={l.href === "/resena" || l.href === "/carta" ? "size-9" : "size-7"} />
                         <span className="flex-1 leading-snug">
-                          <span className="block text-lg font-semibold">{l.label}</span>
+                          <span className={`block font-semibold ${l.href === "/resena" || l.href === "/carta" ? "text-xl" : "text-lg"}`}>{l.label}</span>
                           <span className="block text-[0.95rem] opacity-80">{l.detail}</span>
+                          {l.href === "/resena" && <span aria-hidden="true" className="block text-xl tracking-[0.2em] text-naranja">★★★★★</span>}
                         </span>
                         <Icon name="flecha" className="size-5 opacity-70" />
                       </Link>
