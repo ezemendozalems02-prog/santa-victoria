@@ -13,7 +13,7 @@ const GROUPS: [string, Field[]][] = [
   ["Datos del comercio", [
     ["business_name", "Nombre del establecimiento"],
     ["whatsapp", "Número de WhatsApp", undefined, "Con código de país, por ejemplo +5492324522091."],
-    ["google_review_url", "Enlace de Google Reviews", "url", "Se muestra a todos los clientes, sin importar la puntuación."],
+    ["google_review_url", "Enlace de Google Reviews", "url", "Se muestra solo a quienes puntúan con 4 o 5 estrellas."],
     ["instagram_url", "Enlace de Instagram", "url"], ["address", "Dirección"], ["opening_hours", "Días y horarios", "area"],
     ["logo_url", "Logotipo", "image"], ["hero_image_url", "Foto principal", "image"]]],
   ["Mensajes de bienvenida", [["welcome_title", "Título principal"], ["welcome_tagline", "Texto debajo del nombre"]]],

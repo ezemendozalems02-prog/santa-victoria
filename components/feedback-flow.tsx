@@ -71,8 +71,8 @@ export function FeedbackFlow({ texts, googleUrl }: { texts: Texts; googleUrl: st
     else setError(result.error ?? "No pudimos enviar tu opinión.");
   }
 
-  const google = (primary: boolean) => googleUrl && (
-    <a href={googleUrl} target="_blank" rel="noopener" className={`boton w-full ${primary ? "boton-naranja" : "boton-borde"}`}>DEJAR UNA RESEÑA EN GOOGLE</a>
+  const google = googleUrl && (
+    <a href={googleUrl} target="_blank" rel="noopener" className="boton boton-naranja w-full">DEJAR UNA RESEÑA EN GOOGLE</a>
   );
   const title = "font-display text-3xl leading-tight sm:text-4xl outline-none";
   const happy = (draft?.rating ?? 0) >= 4;
@@ -108,8 +108,8 @@ export function FeedbackFlow({ texts, googleUrl }: { texts: Texts; googleUrl: st
         <h1 ref={heading} tabIndex={-1} className={title}>{texts.thanks_title}</h1>
         <p className="mx-auto mt-4 max-w-md text-lg text-crema/90">{texts.thanks_text}</p>
         <div className="mt-8 grid gap-3">
-          {googleUrl && <p>Si querés, también podés compartir tu opinión pública.</p>}
-          {google(true)}
+          {happy && googleUrl && <p>Si querés, también podés compartir tu opinión pública.</p>}
+          {happy && google}
           <button type="button" className="min-h-12 underline underline-offset-4" onClick={() => { setWriting(false); setDraft(fresh()); }}>Valorar otra visita</button>
         </div>
       </section>
@@ -127,7 +127,7 @@ export function FeedbackFlow({ texts, googleUrl }: { texts: Texts; googleUrl: st
       </div>
 
       {happy && <div className="mt-7 grid gap-3">
-        {google(true)}
+        {google}
         {!writing && <button type="button" className="boton boton-borde w-full" onClick={() => setWriting(true)}>Dejar un comentario privado</button>}
       </div>}
 
@@ -160,9 +160,6 @@ export function FeedbackFlow({ texts, googleUrl }: { texts: Texts; googleUrl: st
           <button className="boton boton-naranja w-full" disabled={sending}>{sending ? "Enviando…" : "ENVIAR MI OPINIÓN"}</button>
         </form>
       )}
-      {!happy && googleUrl && <div className="mt-8 border-t border-crema/25 pt-6 text-center">
-        <p className="mb-3">También podés compartir tu opinión pública en Google.</p>{google(false)}
-      </div>}
     </section>
   );
 }

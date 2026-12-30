@@ -45,7 +45,7 @@ Sin las claves, el sitio público funciona con el contenido inicial, pero no reg
 - El público no puede leer ni escribir la tabla `customer_feedback`. Las altas pasan por el servidor, que valida y limita la cantidad de envíos.
 - El administrador lee las opiniones y cambia su estado, pero no puede editarlas ni borrarlas desde el panel.
 - No se guarda la dirección IP: el control anti-spam usa una huella anónima que cambia cada día y se borra con los envíos posteriores a las 24 horas.
-- El enlace a Google aparece siempre, con cualquier puntuación.
+- El enlace a Google aparece solo con 4 o 5 estrellas.
 
 ## Para desarrollo
 
